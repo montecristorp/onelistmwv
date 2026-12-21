@@ -39,8 +39,11 @@
   .promise b { display:block; color:var(--teal); font-size:19px; line-height:1.3; }
   .promise span { display:block; color:var(--muted); font-size:15.5px; margin-top:2px; }
   .towns { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
-  .towns span { background:var(--teal); color:#fff; border-radius:20px; padding:4px 12px; font-size:14.5px; font-weight:600; }
-  .towns .more { background:#fff; color:var(--teal); border:1.5px dashed var(--teal2); }
+  .towns button { background:var(--teal); color:#fff; border:2px solid var(--teal); border-radius:20px; padding:5px 13px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; min-height:36px; }
+  .towns button.on { background:#ffd54a; color:#14323f; border-color:#e0b400; }
+  .towns .lbl { align-self:center; color:var(--teal); font-weight:700; font-size:15px; }
+  .towns .more { background:#fff; color:var(--teal); border:1.5px dashed var(--teal2); border-radius:20px; padding:4px 12px; font-size:14.5px; font-weight:600; }
+  
   .indep { background:var(--bg); border-radius:12px; padding:10px 14px; font-size:15px; color:var(--muted); margin:10px 0 0; }
 
   h2 { color:var(--teal); font-size:26px; font-weight:700; margin:34px 0 10px; }
@@ -112,7 +115,7 @@
     <span>Each one shows when it was checked, and how.</span></div>
   </div>
   <div class="towns" aria-label="Towns covered">
-    <span>&#128205; Conway</span><span>North Conway</span><span>Bartlett</span><span>Jackson</span><span>Ossipee</span><span>Tamworth</span><span>Fryeburg</span><span class="more">+ nearby towns</span>
+    <span class="lbl">&#128205; Tap your town:</span><button data-t="Conway">Conway</button><button data-t="North Conway">North Conway</button><button data-t="Bartlett">Bartlett</button><button data-t="Jackson">Jackson</button><button data-t="Ossipee">Ossipee</button><button data-t="Tamworth">Tamworth</button><button data-t="Fryeburg">Fryeburg</button><span class="more">+ nearby towns</span>
   </div>
   <div class="indep"><b>One List MWV is independent.</b> We aren't part of, endorsed by or affiliated with AA, NA, SMART Recovery, Al-Anon, Celebrate Recovery or any other program or treatment provider, and the groups on this list aren't affiliated with each other. We simply list meetings so people can find them.</div>
 
@@ -208,7 +211,9 @@ const GUIDE = {
 const CHIPS = [["all","All"],["today","Today"],["na","NA"],["aa","AA"],["smart","SMART"],["alanon","Al-Anon"],["all12","All addictions"],["cr","Celebrate Recovery"],["cma","Crystal Meth"]];
 const CHIPTAG = { na:"na", aa:"aa", smart:"smart", alanon:"alanon", all12:"all", cr:"cr", cma:"cma" };
 
-let MTGS = [], state = { chip:"all", guide:null, aaOpen:false };
+let MTGS = [], state = { chip:"all", guide:null, aaOpen:false, town:null };
+const TOWNRX = { "Conway":/^(center |east )?conway\b/i, "North Conway":/north conway/i, "Bartlett":/bartlett/i, "Jackson":/jackson/i, "Ossipee":/ossipee/i, "Tamworth":/tamworth/i, "Fryeburg":/fryeburg/i };
+const inTown = m => !state.town || (m.section!=="online" && TOWNRX[state.town].test(m.town||""));
 
 function parseCSV(t){ const rows=[]; let row=[], f="", q=false;
   for (let i=0;i<t.length;i++){ const c=t[i];
@@ -278,7 +283,7 @@ function meetingHTML(m, now, cls){
    + '</div>'; }
 
 function visible(){ const now=nhNow();
-  return MTGS.filter(m=>{
+  return MTGS.filter(inTown).filter(m=>{
     if (state.guide && GUIDE[state.guide].tags) return m.tags.some(t=>GUIDE[state.guide].tags.includes(t));
     if (state.chip==="today") return m.section!=="online" && m.dayIdx===now.day && !m.monthly;
     if (CHIPTAG[state.chip]) return m.tags.includes(CHIPTAG[state.chip]);
@@ -289,7 +294,7 @@ function render(){ const now=nhNow(), vis=visible();
   document.getElementById("chips").innerHTML = CHIPS.map(([k,l])=>'<button data-c="'+k+'" class="'+(!state.guide&&state.chip===k?"on":"")+'">'+l+'</button>').join("");
   document.querySelectorAll("#ask button").forEach(b=>b.classList.toggle("on", b.dataset.g===state.guide));
   const label = state.guide ? GUIDE[state.guide].label : (CHIPS.find(c=>c[0]===state.chip)||[0,"All"])[1];
-  document.getElementById("showing").innerHTML = "Showing: <b>"+label+"</b>"+(state.guide||state.chip!=="all" ? ' · <a href="#" id="clear">show everything</a>' : "");
+  document.getElementById("showing").innerHTML = "Showing: <b>"+label+"</b>"+(state.town?" in <b>"+state.town+"</b>":"")+(state.guide||state.town||state.chip!=="all" ? ' · <a href="#" id="clear">show everything</a>' : "");
 
   // banner (any section, filtered)
   let nowM=null, next=null, best=1e12;
@@ -307,26 +312,28 @@ function render(){ const now=nhNow(), vis=visible();
 
   // main list (weekly, in-person)
   const main = vis.filter(m=>m.section==="main");
-  const foldAA = !state.guide && (state.chip==="all") && !state.aaOpen;
+  const foldAA = !state.guide && !state.town && (state.chip==="all") && !state.aaOpen;
   const aaCount = main.filter(m=>m.tags.includes("aa")).length;
   const shown = foldAA ? main.filter(m=>!m.tags.includes("aa")) : main;
   let html="";
   WEEK.forEach(d=>{ const day=shown.filter(m=>m.day===d).sort((a,b)=>(a.t?a.t.start:0)-(b.t?b.t.start:0));
     if (!day.length) return; html+='<h3 class="day">'+d+(DAYS.indexOf(d)===now.day?" (today)":"")+'</h3>'+day.map(m=>meetingHTML(m,now)).join(""); });
   if (foldAA && aaCount) html+='<button class="fold" id="aaFold">AA: '+aaCount+' meetings this week. Tap to show them &#9662;</button>';
-  if (!state.guide && state.chip==="all" && state.aaOpen) html+='<button class="fold" id="aaFold">Hide AA meetings &#9652;</button>';
+  if (!state.guide && !state.town && state.chip==="all" && state.aaOpen) html+='<button class="fold" id="aaFold">Hide AA meetings &#9652;</button>';
+  if (!html && state.town) html = '<div class="empty">No checked in-person meetings in '+state.town+' match this yet.'+({Bartlett:' North Conway is the closest town with meetings.',Jackson:' North Conway is the closest town with meetings.'}[state.town]||' Try a nearby town.')+' Know one? Text us: <a href="sms:+16037287031">603-728-7031</a>.</div>';
   if (!html) html = main.length===0 && vis.length ? '' : '<div class="empty">No checked meetings for this yet. Text us if you know one: <a href="sms:+16037287031">603-728-7031</a>.</div>';
   document.getElementById("list").innerHTML = html;
 
   // teens & families, online (always shown in their sections)
-  const teen = MTGS.filter(m=>m.section==="teen");
+  const teen = MTGS.filter(m=>m.section==="teen").filter(inTown);
   document.getElementById("teenList").innerHTML = teen.map(m=>meetingHTML(m,now,"card"+(m.tags.includes("family")?" fam":""))).join("") || '<p class="note">None listed yet.</p>';
   const onl = MTGS.filter(m=>m.section==="online");
   document.getElementById("onlineList").innerHTML = onl.map(m=>meetingHTML(m,now,"card onl")).join("") || '<p class="note">None listed yet.</p>';
 
   // wire up
   document.querySelectorAll("#chips button").forEach(x=>x.onclick=()=>{ state.chip=x.dataset.c; state.guide=null; render(); });
-  const cl=document.getElementById("clear"); if (cl) cl.onclick=e=>{ e.preventDefault(); state.chip="all"; state.guide=null; render(); };
+  const cl=document.getElementById("clear"); if (cl) cl.onclick=e=>{ e.preventDefault(); state.chip="all"; state.guide=null; state.town=null; render(); };
+  document.querySelectorAll(".towns button").forEach(x=>{ x.classList.toggle("on", x.dataset.t===state.town); x.onclick=()=>{ state.town = state.town===x.dataset.t ? null : x.dataset.t; render(); if (state.town) document.getElementById("showing").scrollIntoView({behavior:"smooth",block:"start"}); }; });
   const f=document.getElementById("aaFold"); if (f) f.onclick=()=>{ state.aaOpen=!state.aaOpen; render(); };
 }
 
