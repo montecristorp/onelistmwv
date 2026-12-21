@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One List MWV: Recovery Meetings in the Mount Washington Valley</title>
+<meta name="description" content="One free list of recovery meetings in the Mount Washington Valley, NH. Every pathway. Every meeting checked by a real person.">
+<meta name="theme-color" content="#1d4f66">
+<style>
+  :root { --teal:#1d4f66; --teal2:#2b6c8a; --ink:#24303a; --muted:#5c6770; --line:#e4e8eb; --bg:#f7f9fa; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Lato","Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fff; font-size:17px; line-height:1.5; }
+  a { color:var(--teal2); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 18px; }
+
+  /* Header photo */
+  .hero { position:relative; height:330px; overflow:hidden; background:#30424d linear-gradient(160deg,#30424d,#1d4f66); color:#fff; }
+  .hero .img { position:absolute; inset:-60px 0 0 0; background:url("hero.jpg") center/cover no-repeat; will-change:transform; }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55)); }
+  .hero .txt { position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding:0 18px 26px; max-width:860px; margin:0 auto; will-change:transform; }
+  .hero .brand { font-size:16px; letter-spacing:2px; text-transform:uppercase; opacity:.9; }
+  .hero h1 { margin:6px 0 4px; font-size:34px; line-height:1.15; font-weight:700; }
+  .hero .tag { font-size:19px; opacity:.95; }
+
+  /* Help buttons */
+  .help { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0 8px; }
+  .help a { display:block; text-decoration:none; color:#fff; border-radius:14px; padding:12px; text-align:center; }
+  .help b { display:block; font-size:20px; }
+  .help span { display:block; font-size:13.5px; opacity:.95; }
+  .red{background:#c0392b} .tealb{background:#1f6f8b} .blue{background:#2f5fa7} .orange{background:#e07b1a} .wide{grid-column:1/-1}
+
+  .indep { background:var(--bg); border-radius:12px; padding:10px 14px; font-size:15px; color:var(--muted); margin:10px 0 0; }
+
+  h2 { color:var(--teal); font-size:26px; font-weight:700; margin:34px 0 10px; }
+  .sub { color:var(--muted); margin:-4px 0 12px; font-size:16px; }
+
+  /* What brings you here */
+  .ask { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .ask button { border:0; border-radius:14px; padding:16px 10px; font-size:17px; font-weight:700; color:#fff; cursor:pointer; font-family:inherit; }
+  .ask button.on { outline:4px solid #ffd54a; outline-offset:2px; }
+  .c1{background:#2f5fa7} .c2{background:#8e44ad} .c3{background:#c0392b} .c4{background:#16a085} .c5{background:#e07b1a} .c6{background:#5b2c83} .c7{background:#546e7a}
+
+  /* Filter chips */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 6px; }
+  .chips button { border:1.5px solid var(--teal2); background:#fff; color:var(--teal2); border-radius:20px; padding:6px 14px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .chips button.on { background:var(--teal2); color:#fff; }
+  .showing { font-size:15px; color:var(--muted); margin:6px 0 0; }
+
+  /* Banners */
+  .banner { border-radius:14px; padding:14px 16px; margin:12px 0; color:#fff; }
+  .banner .lbl { font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; opacity:.9; }
+  .banner .big { font-size:21px; font-weight:700; margin-top:2px; }
+  .now { background:#2e8b57; } .next { background:var(--teal2); }
+
+  /* Meetings */
+  h3.day { color:var(--teal2); font-size:21px; font-weight:700; margin:24px 0 4px; padding-bottom:4px; border-bottom:2px solid var(--line); }
+  .m { padding:12px 0 14px; border-bottom:1px solid var(--line); }
+  .when { font-weight:700; font-size:18px; }
+  .what { font-weight:700; color:var(--teal); }
+  .line { margin-top:2px; }
+  .pill { display:inline-block; margin:8px 6px 0 0; padding:2px 10px; border-radius:12px; font-size:14px; }
+  .chk { background:#e8f4ec; color:#256b3a; }
+  .cal { border:1px solid var(--teal2); color:var(--teal2); text-decoration:none; }
+  .fold { width:100%; text-align:left; border:1.5px dashed var(--teal2); background:#f3f8fa; color:var(--teal); border-radius:12px; padding:12px 14px; font-size:17px; font-weight:700; margin:18px 0 0; cursor:pointer; font-family:inherit; }
+  .empty { background:var(--bg); border-radius:12px; padding:14px; margin:12px 0; }
+
+  /* Cards */
+  .card { border-radius:14px; padding:14px 16px; margin:12px 0; border:1px solid var(--line); border-left:6px solid #8e44ad; }
+  .card.fam { border-left-color:#e07b1a; } .card.onl { border-left-color:#2f5fa7; }
+  .card .what { font-size:19px; }
+  .words { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .words div { border-radius:14px; padding:12px 14px; background:var(--bg); border-left:6px solid var(--teal2); }
+  .words b { display:block; color:var(--teal); font-size:18px; }
+
+  .note { color:var(--muted); font-size:15px; }
+  footer { margin:40px 0 0; padding:26px 0 40px; background:var(--bg); }
+  footer p { margin:8px 0; }
+  @media (max-width:520px){ .hero{height:280px} .hero h1{font-size:28px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="img" id="heroImg"></div>
+  <div class="shade"></div>
+  <div class="txt" id="heroTxt">
+    <div class="brand">One List MWV</div>
+    <h1>Recovery Meetings in the Mount Washington Valley</h1>
+    <div class="tag">One list. Every meeting. Every pathway.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="help">
+    <a class="red" href="tel:911"><b>Call 911</b><span>Overdose or emergency</span></a>
+    <a class="tealb" href="tel:988"><b>Call or text 988</b><span>Crisis, including drugs or alcohol. 24/7</span></a>
+    <a class="blue" href="tel:211"><b>Call 211</b><span>Help getting into treatment in NH</span></a>
+    <a class="blue" href="tel:8886243578"><b>NA helpline</b><span>888-624-3578</span></a>
+    <a class="orange wide" href="sms:+16037287031?&body=One%20List%20MWV%3A%20"><b>Text us a problem</b><span>Meeting not there? Wrong time or place? Text One List first and we'll fix it for everyone.</span></a>
+  </div>
+
+  <p>Every meeting on this list was checked by a real person, and each one shows when and how. Conway, North Conway, Ossipee, Tamworth, Fryeburg and nearby towns.</p>
+  <div class="indep"><b>One List MWV is independent.</b> We aren't part of, endorsed by or affiliated with AA, NA, SMART Recovery, Al-Anon, Celebrate Recovery or any other program or treatment provider, and the groups on this list aren't affiliated with each other. We simply list meetings so people can find them.</div>
+
+  <h2 id="find">What brings you here?</h2>
+  <p class="sub">Tap one. We'll show the meetings that fit.</p>
+  <div class="ask" id="ask">
+    <button class="c1" data-g="alcohol">Alcohol</button>
+    <button class="c2" data-g="meth">Meth</button>
+    <button class="c3" data-g="opioids">Opioids or fentanyl</button>
+    <button class="c4" data-g="drugs">Other drugs</button>
+    <button class="c5" data-g="love">Someone I love is struggling</button>
+    <button class="c6" data-g="teen">I'm a teen</button>
+    <button class="c7" data-g="all">Not sure? Show me everything</button>
+  </div>
+  <p class="note">Nothing you tap here is saved or tracked. It stays on your phone.</p>
+
+  <h2 id="meetings">Meetings</h2>
+  <div class="chips" id="chips"></div>
+  <div class="showing" id="showing"></div>
+  <div id="banner"></div>
+  <div id="list"><p class="note">Loading meetings…</p></div>
+
+  <h2 id="teens">Teens and families</h2>
+  <div class="indep">Each group below is run by its own organization. These groups aren't affiliated with each other, and One List MWV isn't affiliated with any of them or with any program. Contact the organization directly with questions.</div>
+  <div id="teenList"></div>
+
+  <h2 id="online">Online meetings people here use</h2>
+  <p class="sub">Each one is on its fellowship's own official list, and someone local told us people from the Valley go.</p>
+  <div id="onlineList"></div>
+  <p><b>More online options:</b> <a href="https://mara-international.org" target="_blank" rel="noopener">MARA</a> (meetings for people on medication like methadone or Suboxone) · <a href="https://meetings.smartrecovery.org" target="_blank" rel="noopener">SMART Recovery online</a> · <a href="https://www.crystalmeth.org" target="_blank" rel="noopener">Crystal Meth Anonymous</a> · Alateen, in the free Al-Anon Family Groups app</p>
+
+  <h2 id="aa">More AA meetings</h2>
+  <p>AA keeps its own list, updated often. <b>Meeting Guide app</b> (free): <a href="https://www.aa.org/meeting-guide-app" target="_blank" rel="noopener">aa.org/meeting-guide-app</a> · <b>NH AA meetings:</b> <a href="https://nhaa.net/meetings" target="_blank" rel="noopener">nhaa.net/meetings</a> · <b>Prefer to call?</b> <a href="tel:8005933330">800-593-3330</a></p>
+
+  <h2 id="words">What the words mean</h2>
+  <div class="words">
+    <div><b>NA</b>Narcotics Anonymous. A 12-step group for people with any drug problem.</div>
+    <div><b>AA</b>Alcoholics Anonymous. A 12-step group for people with a drinking problem.</div>
+    <div><b>SMART Recovery</b>Practical tools for cravings, thoughts and building a balanced life. Not 12-step.</div>
+    <div><b>Al-Anon</b>For family and friends of someone who drinks.</div>
+    <div><b>Celebrate Recovery</b>A Christian 12-step program for any hurt, habit or hang-up.</div>
+    <div><b>Crystal Meth Anonymous</b>A 12-step group for people recovering from meth.</div>
+    <div><b>Open or closed</b>Open: anyone can come. Closed: only people with the problem (or family, for Al-Anon).</div>
+    <div><b>Medication-friendly</b>The group has told us people on prescribed medication are welcome.</div>
+  </div>
+
+  <h2 id="fix">Something wrong on this list?</h2>
+  <p><b>Text us first:</b> <a href="sms:+16037287031?&body=One%20List%20MWV%3A%20">603-728-7031</a>, or email <a href="mailto:james@montecristorecoveryproject.org">james@montecristorecoveryproject.org</a>. We'll fix it for everyone, usually the same day. <i>For a crisis, call or text 988.</i></p>
+  <p><b>One List MWV is brand new and growing.</b> We're adding meetings and features as fast as we can check them. Meetings can change without notice (a snowstorm, for example). If you can, call the contact listed before you go.</p>
+  <p>Know a meeting that's missing? Text us the day, time and place. We'll check it before it goes up.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="indep" style="background:#fff"><b>One List MWV is independent.</b> We aren't part of, endorsed by or affiliated with AA, NA, SMART Recovery, Al-Anon, Celebrate Recovery or any other program or treatment provider, and the groups on this list aren't affiliated with each other. We simply list meetings so people can find them.</div>
+    <p>One List MWV is a project of the Monte Cristo Recovery Project.</p>
+    <p class="note">This site doesn't use cookies or track what you look at.</p>
+  </div>
+</footer>
+
+<script>
+const FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT1ovCDHWuu0mmQtbVW75V4ywkA-xtqX86eFLDt8tWWoFBgC8AIlM549Xk7wnEj7Ctf5gFINWUmk82O/pub?gid=771400&single=true&output=csv";
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const WEEK = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+// Guided buttons: which tags each one shows
+const GUIDE = {
+  alcohol: { label:"Alcohol", tags:["aa","smart","all","cr"] },
+  meth:    { label:"Meth", tags:["cma","na","all","smart","cr"], note:"No in-person Crystal Meth Anonymous meeting is confirmed in the Valley yet. CMA has online meetings at crystalmeth.org." },
+  opioids: { label:"Opioids or fentanyl", tags:["na","all","smart","cr"], note:"On methadone or Suboxone? MARA has online meetings for people on medication: mara-international.org." },
+  drugs:   { label:"Other drugs", tags:["na","all","smart","cr","cma"] },
+  love:    { label:"Someone I love is struggling", tags:["alanon","family"], jump:"teens" },
+  teen:    { label:"I'm a teen", tags:["teen"], jump:"teens" },
+  all:     { label:"Everything", tags:null }
+};
+const CHIPS = [["all","All"],["today","Today"],["na","NA"],["aa","AA"],["smart","SMART"],["alanon","Al-Anon"],["all12","All addictions"],["cr","Celebrate Recovery"],["cma","Crystal Meth"]];
+const CHIPTAG = { na:"na", aa:"aa", smart:"smart", alanon:"alanon", all12:"all", cr:"cr", cma:"cma" };
+
+let MTGS = [], state = { chip:"all", guide:null, aaOpen:false };
+
+function parseCSV(t){ const rows=[]; let row=[], f="", q=false;
+  for (let i=0;i<t.length;i++){ const c=t[i];
+    if (q){ if (c=='"'){ if (t[i+1]=='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if (c=='"') q=true; else if (c==','){ row.push(f); f=""; }
+    else if (c=='\n'){ row.push(f); rows.push(row); row=[]; f=""; } else if (c!='\r') f+=c; }
+  if (f!=="" || row.length){ row.push(f); rows.push(row); } return rows; }
+const esc = s => String(s||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function linkify(s){ return esc(s)
+  .replace(/(\d{3})-(\d{3})-(\d{4})/g,'<a href="tel:$1$2$3">$1-$2-$3</a>')
+  .replace(/\b([a-z0-9-]+\.(?:org|com|net))\b/gi,'<a href="https://$1" target="_blank" rel="noopener">$1</a>'); }
+
+function tagsOf(m){ const p=(m.pathway+" "+m.name).toLowerCase(), t=[];
+  if (/\baa\b/.test(p)) t.push("aa"); if (/\bna\b/.test(p)) t.push("na");
+  if (/smart/.test(p)) t.push("smart"); if (/al-anon/.test(p)) t.push("alanon");
+  if (/celebrate/.test(p)) t.push("cr"); if (/crystal meth|\bcma\b/.test(p)) t.push("cma");
+  if (/all addictions/.test(p)) t.push("all"); if (/teen/.test(p)) t.push("teen");
+  if (/family/.test(p)) t.push("family"); return t; }
+
+function times(s){ const t=[...String(s).matchAll(/(\d{1,2}):(\d{2})/g)];
+  const ap=(String(s).match(/AM|PM/i)||["PM"])[0].toUpperCase(); if(!t.length) return null;
+  const toMin=m=>{ let h=+m[1]%12; if(ap==="PM") h+=12; return h*60+ +m[2]; };
+  const start=toMin(t[0]);
+  let end=t[1]?toMin(t[1]):start+60; if(end<=start) end=start+60; return {start,end}; }
+const fmt = min => { let h=Math.floor(min/60), m=min%60, ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; };
+
+function nhNow(){ const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g=k=>(p.find(x=>x.type===k)||{}).value;
+  return { day:DAYS.indexOf(g("weekday")), min:(+g("hour"))*60+(+g("minute")), y:+g("year"), mo:+g("month"), d:+g("day") }; }
+
+// Minutes from now until the meeting's next start (weekly or first-X-of-month)
+function nextStart(m, now){ if (m.dayIdx<0 || !m.t) return null;
+  if (!m.monthly){ let a=((m.dayIdx-now.day+7)%7)*1440 + m.t.start - now.min; if (a<=0) a+=7*1440; return {mins:a}; }
+  for (let k=0;k<2;k++){ const y=now.y, mo=now.mo-1+k; const first=new Date(Date.UTC(y,mo,1)).getUTCDay();
+    const dom=1+((m.dayIdx-first+7)%7); const days=Math.round((Date.UTC(y,mo,dom)-Date.UTC(now.y,now.mo-1,now.d))/864e5);
+    const a=days*1440 + m.t.start - now.min; if (a>0) return {mins:a, date:new Date(Date.UTC(y,mo,dom))}; }
+  return null; }
+
+function ymd(now, add){ return new Date(Date.UTC(now.y,now.mo-1,now.d+add)).toISOString().slice(0,10).replace(/-/g,""); }
+const hm = min => String(Math.floor(min/60)).padStart(2,"0")+String(min%60).padStart(2,"0")+"00";
+function calLink(m, now){ if (!m.t || m.dayIdx<0) return ""; const ns=nextStart(m,now); if(!ns) return "";
+  const add=Math.floor((now.min+ns.mins)/1440), date=ymd(now,add);
+  const rule = m.monthly ? "RRULE:FREQ=MONTHLY;BYDAY=1"+["SU","MO","TU","WE","TH","FR","SA"][m.dayIdx] : "RRULE:FREQ=WEEKLY";
+  const loc = m.section==="online" ? "Online" : m.place+(m.town?", "+m.town:"")+(/, ME$/.test(m.town)?"":", NH");
+  const url="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title(m,true))
+    +"&dates="+date+"T"+hm(m.t.start)+"/"+date+"T"+hm(m.t.end)+"&ctz=America/New_York&recur="+rule
+    +"&location="+encodeURIComponent(loc)+"&details="+encodeURIComponent("From One List MWV (onelistmwv.org). Contact: "+m.contact);
+  return '<a class="pill cal" target="_blank" rel="noopener" href="'+url+'">+ Add to my calendar</a>'; }
+
+const title = (m, plain) => { const pw=m.pathway.replace(/\s*\(online\)/i,"");
+  let s; if (m.section==="teen" || (m.name && m.name.toLowerCase().includes(pw.toLowerCase()))) s=m.name||pw;
+  else s = pw + (m.name && m.name!==pw ? ": "+m.name : ""); return plain ? s : esc(s); };
+const where = m => m.section==="online" ? "Online" : esc(m.place)+(m.town?", "+esc(m.town):"");
+const whenTxt = m => m.monthly ? "First "+DAYS[m.dayIdx]+" of every month, "+esc(m.time) : esc(m.time);
+
+function meetingHTML(m, now, cls){
+  const open = m.open && m.open!=="Not stated" ? ". "+esc(m.open) : "";
+  return '<div class="'+(cls||"m")+'">'
+   + '<div class="when">'+whenTxt(m)+'</div>'
+   + '<div class="what">'+title(m)+'</div>'
+   + '<div class="line">'+where(m)+'</div>'
+   + '<div class="line">'+esc(m.format)+open+'</div>'
+   + '<div class="line">Contact: '+linkify(m.contact)+'</div>'
+   + '<span class="pill chk">&#10003; '+esc(m.checked)+' &middot; '+esc(m.date)+'</span>'+calLink(m,now)
+   + '</div>'; }
+
+function visible(){ const now=nhNow();
+  return MTGS.filter(m=>{
+    if (state.guide && GUIDE[state.guide].tags) return m.tags.some(t=>GUIDE[state.guide].tags.includes(t));
+    if (state.chip==="today") return m.section!=="online" && m.dayIdx===now.day && !m.monthly;
+    if (CHIPTAG[state.chip]) return m.tags.includes(CHIPTAG[state.chip]);
+    return true; }); }
+
+function render(){ const now=nhNow(), vis=visible();
+  // chips
+  document.getElementById("chips").innerHTML = CHIPS.map(([k,l])=>'<button data-c="'+k+'" class="'+(!state.guide&&state.chip===k?"on":"")+'">'+l+'</button>').join("");
+  document.querySelectorAll("#ask button").forEach(b=>b.classList.toggle("on", b.dataset.g===state.guide));
+  const label = state.guide ? GUIDE[state.guide].label : (CHIPS.find(c=>c[0]===state.chip)||[0,"All"])[1];
+  document.getElementById("showing").innerHTML = "Showing: <b>"+label+"</b>"+(state.guide||state.chip!=="all" ? ' · <a href="#" id="clear">show everything</a>' : "");
+
+  // banner (any section, filtered)
+  let nowM=null, next=null, best=1e12;
+  vis.forEach(m=>{ if (!m.t || m.dayIdx<0) return;
+    if (!m.monthly && m.dayIdx===now.day && now.min>=m.t.start && now.min<m.t.end) nowM=m;
+    const ns=nextStart(m,now); if (ns && ns.mins<best){ best=ns.mins; next=m; } });
+  let b="";
+  if (nowM) b+='<div class="banner now"><div class="lbl">Happening now</div><div class="big">'+title(nowM)+'</div><div>'+where(nowM)+' &middot; until '+fmt(nowM.t.end)+'</div></div>';
+  if (next){ const da=Math.floor((now.min+best)/1440);
+    let when = da===0?"Today":da===1?"Tomorrow":(da<7?DAYS[next.dayIdx]:"");
+    if (!when){ const d=new Date(Date.UTC(now.y,now.mo-1,now.d+da)); when=DAYS[d.getUTCDay()]+", "+d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}); }
+    b+='<div class="banner next"><div class="lbl">Next up</div><div class="big">'+when+', '+fmt(next.t.start)+'</div><div>'+title(next)+' &middot; '+where(next)+'</div></div>'; }
+  if (state.guide && GUIDE[state.guide].note) b+='<div class="empty">'+linkify(GUIDE[state.guide].note)+'</div>';
+  document.getElementById("banner").innerHTML=b;
+
+  // main list (weekly, in-person)
+  const main = vis.filter(m=>m.section==="main");
+  const foldAA = !state.guide && (state.chip==="all") && !state.aaOpen;
+  const aaCount = main.filter(m=>m.tags.includes("aa")).length;
+  const shown = foldAA ? main.filter(m=>!m.tags.includes("aa")) : main;
+  let html="";
+  WEEK.forEach(d=>{ const day=shown.filter(m=>m.day===d).sort((a,b)=>(a.t?a.t.start:0)-(b.t?b.t.start:0));
+    if (!day.length) return; html+='<h3 class="day">'+d+(DAYS.indexOf(d)===now.day?" (today)":"")+'</h3>'+day.map(m=>meetingHTML(m,now)).join(""); });
+  if (foldAA && aaCount) html+='<button class="fold" id="aaFold">AA: '+aaCount+' meetings this week. Tap to show them &#9662;</button>';
+  if (!state.guide && state.chip==="all" && state.aaOpen) html+='<button class="fold" id="aaFold">Hide AA meetings &#9652;</button>';
+  if (!html) html = main.length===0 && vis.length ? '' : '<div class="empty">No checked meetings for this yet. Text us if you know one: <a href="sms:+16037287031">603-728-7031</a>.</div>';
+  document.getElementById("list").innerHTML = html;
+
+  // teens & families, online (always shown in their sections)
+  const teen = MTGS.filter(m=>m.section==="teen");
+  document.getElementById("teenList").innerHTML = teen.map(m=>meetingHTML(m,now,"card"+(m.tags.includes("family")?" fam":""))).join("") || '<p class="note">None listed yet.</p>';
+  const onl = MTGS.filter(m=>m.section==="online");
+  document.getElementById("onlineList").innerHTML = onl.map(m=>meetingHTML(m,now,"card onl")).join("") || '<p class="note">None listed yet.</p>';
+
+  // wire up
+  document.querySelectorAll("#chips button").forEach(x=>x.onclick=()=>{ state.chip=x.dataset.c; state.guide=null; render(); });
+  const cl=document.getElementById("clear"); if (cl) cl.onclick=e=>{ e.preventDefault(); state.chip="all"; state.guide=null; render(); };
+  const f=document.getElementById("aaFold"); if (f) f.onclick=()=>{ state.aaOpen=!state.aaOpen; render(); };
+}
+
+document.querySelectorAll("#ask button").forEach(x=>x.onclick=()=>{
+  const g=x.dataset.g; state.guide = g==="all" ? null : g; state.chip="all"; if (g==="all") state.aaOpen=true; render();
+  const j=GUIDE[g].jump; document.getElementById(j||"meetings").scrollIntoView({behavior:"smooth"}); });
+
+fetch(FEED+(FEED.includes("?")?"&":"?")+"t="+Date.now()).then(r=>r.text()).then(t=>{
+  const rows=parseCSV(t).filter(r=>r.length>10 && r[0]); const head=rows.shift().map(h=>h.trim().toLowerCase());
+  MTGS = rows.map(r=>{ const o={}; head.forEach((h,i)=>o[h]=(r[i]||"").trim());
+    o.monthly=/first/i.test(o.day); const dn=(o.day.match(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday/)||[""])[0];
+    o.day=dn; o.dayIdx=DAYS.indexOf(dn); o.t=times(o.time); o.tags=tagsOf(o); return o; });
+  render();
+}).catch(()=>{ document.getElementById("list").innerHTML='<div class="empty">The list didn\'t load. Please refresh the page, or call the NA helpline at <a href="tel:8886243578">888-624-3578</a> or the NH AA helpline at <a href="tel:8005933330">800-593-3330</a>.</div>'; });
+
+// gentle parallax on the header
+const hi=document.getElementById("heroImg"), ht=document.getElementById("heroTxt");
+addEventListener("scroll",()=>{ const y=Math.min(scrollY,400); hi.style.transform="translateY("+(y*0.35)+"px)"; ht.style.transform="translateY("+(y*0.15)+"px)"; },{passive:true});
+</script>
+</body>
+</html>
