@@ -136,7 +136,7 @@
     <button class="c8" data-g="med">On methadone or Suboxone?</button>
     <button class="c7" data-g="all">Not sure? Show me everything</button>
   </div>
-  <p class="note">No sign-up and no cookies. We count visits anonymously and never know who you are.</p>
+  <p class="note">No sign-up and no cookies. We count visits and taps anonymously and never know who you are.</p>
 
   <h2 id="meetings">Meetings</h2>
   <div class="chips" id="chips"></div>
@@ -153,8 +153,8 @@
   <div id="onlineList"></div>
   <p><b>More online options:</b> <a href="https://mara-international.org" target="_blank" rel="noopener">MARA</a> (meetings for people on medication like methadone or Suboxone) · <a href="https://meetings.smartrecovery.org" target="_blank" rel="noopener">SMART Recovery online</a> · <a href="https://www.crystalmeth.org" target="_blank" rel="noopener">Crystal Meth Anonymous</a> · Alateen, in the free Al-Anon Family Groups app</p>
 
-  <h2 id="aa">More AA meetings</h2>
-  <p>AA keeps its own list, updated often. <b>Meeting Guide app</b> (free): <a href="https://www.aa.org/meeting-guide-app" target="_blank" rel="noopener">aa.org/meeting-guide-app</a> · <b>NH AA meetings:</b> <a href="https://nhaa.net/meetings" target="_blank" rel="noopener">nhaa.net/meetings</a> · <b>Prefer to call?</b> <a href="tel:8005933330">800-593-3330</a></p>
+  <h2 id="aa">More AA meetings beyond this list</h2>
+  <p>The AA meetings above are ones we've checked. AA keeps its own full list, updated often. <b>Meeting Guide app</b> (free): <a href="https://www.aa.org/meeting-guide-app" target="_blank" rel="noopener">aa.org/meeting-guide-app</a> · <b>NH AA meetings:</b> <a href="https://nhaa.net/meetings" target="_blank" rel="noopener">nhaa.net/meetings</a> · <b>Prefer to call?</b> <a href="tel:8005933330">800-593-3330</a></p>
 
   <h2 id="words">What the words mean</h2>
   <div class="words">
@@ -224,7 +224,7 @@
   <div class="wrap">
     <div class="indep" style="background:#fff"><b>One List MWV is independent.</b> We aren't part of, endorsed by or affiliated with AA, NA, SMART Recovery, Al-Anon, Celebrate Recovery or any other program or treatment provider, and the groups on this list aren't affiliated with each other. We simply list meetings so people can find them.</div>
     <p>One List MWV is a project of the Monte Cristo Recovery Project.</p>
-    <p class="note">No cookies. We count visits anonymously (with GoatCounter) and never know who you are.</p>
+    <p class="note">No cookies. We count visits and taps anonymously (with GoatCounter) and never know who you are. We use the totals to see what the Valley needs.</p>
   </div>
 </footer>
 
@@ -395,6 +395,23 @@ fetch(FEED+(FEED.includes("?")?"&":"?")+"t="+Date.now()).then(r=>r.text()).then(
 // gentle parallax on the header
 const hi=document.getElementById("heroImg"), ht=document.getElementById("heroTxt");
 addEventListener("scroll",()=>{ const y=Math.min(scrollY,400); hi.style.transform="translateY("+(y*0.35)+"px)"; ht.style.transform="translateY("+(y*0.15)+"px)"; },{passive:true});
+</script>
+<script>
+// Anonymous tap counts (GoatCounter events): no names, no cookies.
+document.addEventListener("click",function(e){ try{
+  var el=e.target.closest("button,a"); if(!el||!window.goatcounter||!window.goatcounter.count) return;
+  var d=el.dataset, p=null, h=el.getAttribute("href")||"";
+  if(d.g) p="tap/pathway/"+d.g;
+  else if(d.t) p="tap/town/"+d.t.toLowerCase().replace(/ /g,"-");
+  else if(d.c) p="tap/filter/"+d.c;
+  else if(el.id==="aaFold") p="tap/aa-fold";
+  else if(h.indexOf("tel:")===0) p="tap/call/"+h.slice(4).replace(/\D/g,"");
+  else if(h.indexOf("sms:")===0) p="tap/text-us";
+  else if(h==="#verify") p="tap/how-we-check";
+  else if(el.classList.contains("cal")||/calendar|\.ics|ics:|data:text\/calendar/i.test(h)||/calendar/i.test(el.textContent)) p="tap/add-to-calendar";
+  else if(/^https?:/.test(h) && h.indexOf("onelistmwv")<0) p="tap/outbound/"+h.replace(/^https?:\/\//,"").split("/")[0];
+  if(p) window.goatcounter.count({path:p,title:el.textContent.trim().slice(0,60),event:true});
+}catch(_){} },true);
 </script>
 <script data-goatcounter="https://onelistmwv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
