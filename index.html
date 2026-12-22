@@ -46,6 +46,11 @@
   
   .indep { background:var(--bg); border-radius:12px; padding:10px 14px; font-size:15px; color:var(--muted); margin:10px 0 0; }
 
+  .hwv { font-size:13px; color:var(--muted); margin-left:6px; white-space:nowrap; }
+  .verify { background:#f3f8f6; border-left:6px solid #2e8b57; border-radius:12px; padding:6px 18px 12px; }
+  .verify h3 { color:var(--teal); font-size:19px; margin:16px 0 4px; }
+  .verify ul, .verify ol { margin:4px 0 4px 22px; padding:0; }
+  .verify li { margin:4px 0; }
   h2 { color:var(--teal); font-size:26px; font-weight:700; margin:34px 0 10px; }
   .sub { color:var(--muted); margin:-4px 0 12px; font-size:16px; }
 
@@ -112,7 +117,7 @@
   <div class="promise">
     <div class="check" aria-hidden="true">&#10003;</div>
     <div><b>Every meeting here was checked by a real person.</b>
-    <span>Each one shows when it was checked, and how.</span></div>
+    <span>Each one shows when it was checked, and how. <a href="#verify"><b>How we check every meeting &rarr;</b></a></span></div>
   </div>
   <div class="towns" aria-label="Towns covered">
     <span class="lbl">&#128205; Tap your town:</span><button data-t="Conway">Conway</button><button data-t="North Conway">North Conway</button><button data-t="Bartlett">Bartlett</button><button data-t="Jackson">Jackson</button><button data-t="Ossipee">Ossipee</button><button data-t="Tamworth">Tamworth</button><button data-t="Fryeburg">Fryeburg</button><span class="more">+ nearby towns</span>
@@ -161,6 +166,33 @@
     <div><b>Crystal Meth Anonymous</b>A 12-step group for people recovering from meth.</div>
     <div><b>Open or closed</b>Open: anyone can come. Closed: only people with the problem (or family, for Al-Anon).</div>
     <div><b>Medication-friendly</b>The group has told us people on prescribed medication are welcome.</div>
+  </div>
+
+  <h2 id="verify">How we check every meeting</h2>
+  <div class="verify">
+    <p>Meeting lists go out of date fast. Groups move, change times or stop meeting, and the website never hears about it. So nothing goes on this list because it was on another website. Every meeting here was confirmed by a real person who knows firsthand. Here's what that means.</p>
+    <h3>Two ways a meeting gets on the list</h3>
+    <ol>
+      <li><b>We went there.</b> Someone from One List MWV went to the meeting while it was happening, saw it with their own eyes, and spoke with someone who was there.</li>
+      <li><b>We asked the people who run it.</b> We spoke by phone with the group's own host, or with the organization that runs the meeting, and asked whether it's still meeting. We don't just call the building. A church office or a hall can't tell us whether a group still uses the room.</li>
+    </ol>
+    <h3>What does NOT get a meeting on the list</h3>
+    <ul>
+      <li>Simply being listed on a website or an old schedule</li>
+      <li>Someone saying "I think it still meets"</li>
+      <li>Calling the building only</li>
+    </ul>
+    <p>Those are leads. We follow up on them, but they stay off the list until a person confirms.</p>
+    <h3>What you see on each meeting</h3>
+    <p>Every meeting shows the date it was last checked and how, for example "Confirmed by phone with the group, Dec 21" or "Attended in person."</p>
+    <h3>How often we re-check</h3>
+    <p>We re-check every meeting <b>at least every 30 days</b>, and right away if someone tells us something changed.</p>
+    <h3>If we can't reach anyone</h3>
+    <p>If we can't confirm a meeting again within 30 days, it comes off the list until we can. We'd rather show fewer meetings than send you to a locked door. Meetings cancelled for a day (a holiday, a snow day) show a note, so you don't make the trip for nothing.</p>
+    <h3>Online meetings</h3>
+    <p>We list an online meeting only if it's on the fellowship's own official listing, updated recently, and someone local tells us people from the Valley use it. We link to the official page. We never copy meeting IDs or passcodes.</p>
+    <h3>Found a mistake?</h3>
+    <p>Text us at <a href="sms:+16037287031?&body=One%20List%20MWV%3A%20">603-728-7031</a>. We'll look into it and update the list as soon as we've confirmed the change.</p>
   </div>
 
   <h2 id="help">Need help right now?</h2>
@@ -279,7 +311,7 @@ function meetingHTML(m, now, cls){
    + '<div class="line">Contact: '+linkify(m.contact)+'</div>'
    + (isCancelled(m,now) ? '<div class="cxl">Cancelled '+new Date(occDate(m,now)+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})+'. Meets again the week after.</div>' : '')
    + (m.tags.includes("med") ? '<span class="pill med">Medication-friendly</span>' : '')
-   + '<span class="pill chk">&#10003; '+esc(m.checked)+' &middot; '+esc(m.date)+'</span>'+calLink(m,now)
+   + '<span class="pill chk">&#10003; '+esc(m.checked)+' &middot; '+esc(m.date)+'</span><a class="hwv" href="#verify">How we check</a>'+calLink(m,now)
    + '</div>'; }
 
 function visible(){ const now=nhNow();
