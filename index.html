@@ -377,7 +377,8 @@ fetch(FEED+(FEED.includes("?")?"&":"?")+"t="+Date.now()).then(r=>r.text()).then(
   const rows=parseCSV(t).filter(r=>r.length>10 && r[0]); const head=rows.shift().map(h=>h.trim().toLowerCase());
   MTGS = rows.map(r=>{ const o={}; head.forEach((h,i)=>o[h]=(r[i]||"").trim());
     o.monthly=/first/i.test(o.day); const dn=(o.day.match(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday/)||[""])[0];
-    o.day=dn; o.dayIdx=DAYS.indexOf(dn); o.t=times(o.time); o.tags=tagsOf(o); return o; });
+    o.day=dn; o.dayIdx=DAYS.indexOf(dn); o.t=times(o.time); o.tags=tagsOf(o); return o; })
+    .filter(o=>{ const p=Date.parse(o.date+" 12:00"); return isNaN(p) || Math.floor((Date.now()-p)/864e5)<=30; });
   render();
 }).catch(()=>{ document.getElementById("list").innerHTML='<div class="empty">The list didn\'t load. Please refresh the page, or call the NA helpline at <a href="tel:8886243578">888-624-3578</a> or the NH AA helpline at <a href="tel:8005933330">800-593-3330</a>.</div>'; });
 
